@@ -57,14 +57,6 @@
 
 #define URPC_DESC_SIZE        11
 
-#define RPC_SERVER_EP_0 0
-#define RPC_SERVER_EP_1 1
-#define RPC_SERVER_EP_2 2
-#define RPC_SERVER_EP_3 3
-#define RPC_SERVER_EP_4 4
-#define RPC_SERVER_EP_5 5
-#define RPC_SERVER_EP_6 6
-
 #if URPC_WITH_DESC
 #define URPC_DESC(desc)       desc
 #else
