@@ -16,9 +16,7 @@
 int8_t urpc_mbox_send(urpc_connection* s_conn, uint8_t* buf, uint16_t chn)
 {
 	int8_t ret;
-//	xos_preemption_disable();
 	ret = MBX_Send(s_conn, buf, chn);
-//	xos_preemption_enable();
     return ret;
 }
 
