@@ -27,9 +27,32 @@ target_link_libraries(app PRIVATE urpc)
 
 #### AP (Zephyr)
 
-```cmake
-add_subdirectory(urpc/targets/ap_zephyr)
+可直接作为 External Module 通过 `west.yml` 引入：
 
+```yaml
+manifest:
+  remotes:
+    - name: lsf-dev
+      url-base: https://cloud.listenai.com/listenai/lsf-dev
+  projects:
+    - name: freertos_shims
+      remote: lsf-dev
+      revision: master
+      path: modules/lib/freertos_shims
+    - name: urpc
+      remote: lsf-dev
+      revision: master
+      path: modules/lib/urpc
+```
+
+> **注意:** 本仓目前需要依赖 [freertos_shims](https://cloud.listenai.com/listenai/lsf-dev/freertos_shims) 模块
+
+对应 `CMakeLists.txt` 改动：
+
+```cmake
 # 在 app 里
 target_link_libraries(app PRIVATE urpc)
+
+# 或者在 library 里
+zephyr_library_link_libraries(urpc)
 ```
