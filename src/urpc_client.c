@@ -11,6 +11,7 @@
 
 #define URPC_ASYNC_QSIZE     16
 #define URPC_SYNC_QSIZE      2
+#define URPC_INIT_TIMEOUT    10  //ms
 #define URPC_SYNC_TIMEOUT    500   //ms
 #define URPC_CLIENT_STACK_SIZE  2048
 
@@ -36,7 +37,8 @@ int8_t urpc_connect(urpc_client_stub* stub)
 
 static int8_t _urpc_wait_sync_client(uint32_t section_id, urpc_frame* frame)
 {
-	if(urpc_queue_receive(sync_queue, frame, URPC_SYNC_TIMEOUT * configTICK_RATE_HZ / 1000) == urpc_task_pass) { // receive a message
+	uint32_t timeout_ms = (client_state == URPC_STATE_CONN) ? URPC_SYNC_TIMEOUT : URPC_INIT_TIMEOUT;
+	if(urpc_queue_receive(sync_queue, frame, timeout_ms * configTICK_RATE_HZ / 1000) == urpc_task_pass) { // receive a message
 		return URPC_SUCCESS;
 	} else {
 		return URPC_TIMEOUT;
