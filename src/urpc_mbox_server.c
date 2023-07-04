@@ -29,6 +29,8 @@ static urpc_handle rpc_ep0_handles[] = {
 		{ping_handler, URPC_FLAG_RESPONSE | URPC_FLAG_SYNC, URPC_DESC("ping")}
       };
 
+static XosSem accepted_sem;
+
 static int8_t mbox_cb(uint32_t event, uint32_t param)
 {
 //	BaseType_t resch;
@@ -63,6 +65,7 @@ static void ping_handler(urpc_frame* frame)
 	if(frame->header.flags & URPC_FLAG_SYNC) {
 		//response
 		state = URPC_STATE_CONN;
+		xos_sem_put(&accepted_sem);
 		id = frame->rpc.dst_id;
 		frame->rpc.dst_id = frame->rpc.src_id;
 		frame->rpc.src_id = id;
@@ -84,6 +87,7 @@ int8_t urpc_mbox_init_server(urpc_server* server, urpc_endpoint* s_endpoint)
 	state = 0;
 //    send_sema = xSemaphoreCreateBinary();
 	xos_msgq_create(send_sema, 1, sizeof(uint32_t), XOS_MSGQ_WAIT_PRIORITY);
+	xos_sem_create(&accepted_sem, 0, 0);
     //attach end point 0 handers
     s_endpoint[0].handles = rpc_ep0_handles;
     s_endpoint[0].handles_cnt = sizeof(rpc_ep0_handles)/sizeof(urpc_handle);
@@ -94,6 +98,7 @@ int8_t urpc_mbox_init_server(urpc_server* server, urpc_endpoint* s_endpoint)
 
 int8_t urpc_mbox_accept(urpc_server* server, urpc_connection* conn, urpc_frame* frame)
 {
+	xos_sem_get_timeout(&accepted_sem, xos_secs_to_cycles(1));
     if(state) {
     	return URPC_SUCCESS;
     } else {
