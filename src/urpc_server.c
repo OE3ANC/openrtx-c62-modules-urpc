@@ -54,7 +54,7 @@ static int32_t urpc_sync_task_server(void * arg, int32_t unused)
 			if(ret) {
 				// error handle
 				chn = frame.header.eps;
-				if(rpc_cb->endpoints[chn].handles[0].handler) {
+				if(rpc_cb->endpoints[chn].handles && rpc_cb->endpoints[chn].handles[0].handler) {
 					recv_frame.header.magic = ret;
 					(rpc_cb->endpoints[chn].handles[0].handler)(&recv_frame);
 				}
@@ -78,7 +78,7 @@ static int32_t urpc_async_task_server(void * arg, int32_t unused)
 			if(ret) {
 				// error handle
 				chn = frame.header.eps;
-				if(rpc_cb->endpoints[chn].handles[0].handler) {
+				if(rpc_cb->endpoints[chn].handles && rpc_cb->endpoints[chn].handles[0].handler) {
 					recv_frame.header.magic = ret;
 					(rpc_cb->endpoints[chn].handles[0].handler)(&recv_frame);
 				}
@@ -111,7 +111,7 @@ int8_t _urpc_recv_notify_server(urpc_server_stub* stub, urpc_connection* conn, u
 	} while(0);
 
 	if(err) {
-		if(rpc_cb->endpoints[chn].handles[0].handler) {
+		if(rpc_cb->endpoints[chn].handles && rpc_cb->endpoints[chn].handles[0].handler) {
 			recv_frame.header.magic = err;
 			(rpc_cb->endpoints[chn].handles[0].handler)(&recv_frame);
 		}

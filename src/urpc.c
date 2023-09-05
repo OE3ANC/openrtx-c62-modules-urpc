@@ -71,7 +71,7 @@ int8_t _urpc_handle_rpc(urpc_frame* frame, urpc_cb *rpc_cb)
 	case (URPC_FLAG_RESPONSE | URPC_FLAG_ASYNC | URPC_FLAG_PUSH):
 		ep_id = frame->header.eps;
 		rpc_id = frame->rpc.dst_id;
-		if(rpc_cb->endpoints[ep_id].handles[rpc_id].handler) {
+		if(rpc_cb->endpoints[ep_id].handles_cnt > rpc_id && rpc_cb->endpoints[ep_id].handles[rpc_id].handler) {
 			(rpc_cb->endpoints[ep_id].handles[rpc_id].handler)(frame);
 			ret = URPC_SUCCESS;
 		}

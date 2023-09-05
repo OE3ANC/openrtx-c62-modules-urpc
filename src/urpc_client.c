@@ -205,7 +205,7 @@ static void urpc_task_client(void *param)
 			if(ret) {
 				// error handle
 				chn = frame.header.eps;
-				if(rpc_cb->endpoints[chn].handles[0].handler) {
+				if(rpc_cb->endpoints[chn].handles && rpc_cb->endpoints[chn].handles[0].handler) {
 					recv_frame.header.magic = ret;
 					(rpc_cb->endpoints[chn].handles[0].handler)(&recv_frame);
 				}
