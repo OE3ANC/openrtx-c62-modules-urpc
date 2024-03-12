@@ -1,0 +1,9 @@
+
+config URPC_CLIENT_THREAD_PRIORITY
+    int "urpc client thread priority"
+    default 23
+
+config URPC_CLIENT_THREAD_STACK_SIZE
+    int "urpc client thread stack size"
+    default 2048
+

@@ -13,7 +13,18 @@
 #define URPC_SYNC_QSIZE      2
 #define URPC_INIT_TIMEOUT    10  //ms
 #define URPC_SYNC_TIMEOUT    500   //ms
+
+#ifdef CONFIG_URPC_CLIENT_THREAD_STACK_SIZE
+#define URPC_CLIENT_STACK_SIZE  CONFIG_URPC_CLIENT_THREAD_STACK_SIZE
+#else
 #define URPC_CLIENT_STACK_SIZE  2048
+#endif
+
+#ifdef CONFIG_URPC_CLIENT_THREAD_PRIORITY
+#define URPC_CLIENT_THREAD_PRIORITY  CONFIG_URPC_CLIENT_THREAD_PRIORITY
+#else
+#define URPC_CLIENT_THREAD_PRIORITY  23
+#endif
 
 static urpc_queue_t async_queue, sync_queue;
 static urpc_sem_t sync_sema;
@@ -228,7 +239,7 @@ int8_t urpc_init_client(urpc_client_stub* stub, urpc_cb *ctrl_block)
 	sync_sema = xSemaphoreCreateBinary();
 	urpc_sem_give(sync_sema);  // set initial value as 1
 	urpc_task_create_static(urpc_task_client, "rpc_client",
-			URPC_CLIENT_STACK_SIZE, stub, 23, xStack, &xTaskBuffer);
+			URPC_CLIENT_STACK_SIZE, stub, URPC_CLIENT_THREAD_PRIORITY, xStack, &xTaskBuffer);
 	urpc_recv((urpc_stub*)stub, URPC_CONN_CLIENT, &recv_frame);
 	client_state = URPC_STATE_IDLE;
 
