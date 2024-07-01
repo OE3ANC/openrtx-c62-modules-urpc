@@ -228,7 +228,7 @@ int8_t urpc_init_client(urpc_client_stub* stub, urpc_cb *ctrl_block)
 	sync_sema = xSemaphoreCreateBinary();
 	urpc_sem_give(sync_sema);  // set initial value as 1
 	urpc_task_create_static(urpc_task_client, "rpc_client",
-			URPC_CLIENT_STACK_SIZE, stub, 23, xStack, &xTaskBuffer);
+			URPC_CLIENT_STACK_SIZE, stub, 12, xStack, &xTaskBuffer);
 	urpc_recv((urpc_stub*)stub, URPC_CONN_CLIENT, &recv_frame);
 	client_state = URPC_STATE_IDLE;
 
