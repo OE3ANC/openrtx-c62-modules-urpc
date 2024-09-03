@@ -8,7 +8,7 @@
 
 #include <string.h>
 #include <errno.h>
-#include <unistd.h>
+#include <zephyr/posix/unistd.h>
 #include <sys/types.h>
 #include "Driver_MBX.h"
 #include "urpc_mbox.h"
